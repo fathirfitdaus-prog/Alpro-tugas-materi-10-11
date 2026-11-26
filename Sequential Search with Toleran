@@ -1,0 +1,22 @@
+def find_near(data, target, eps):
+    for i, value in enumerate(data):
+        if abs(value - target) <= eps:
+            return i
+    return -1
+
+
+def find_nearest(data, target, eps):
+    best_i, best_d = -1, None
+    for i, value in enumerate(data):
+        d = abs(value - target)
+        if d <= eps and (best_d is None or d < best_d):
+            best_i, best_d = i, d
+    return best_i
+
+
+data = [10.0, 10.4, 10.1, 12.0]
+target = 10.1
+eps = 0.5
+
+print(find_near(data, target, eps))
+print(find_nearest(data, target, eps))
